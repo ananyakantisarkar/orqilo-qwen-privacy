@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ORQILO Privacy Policy</title>
+<meta name="description" content="Read the ORQILO Privacy Policy to learn how we collect, use, protect, and manage personal information when you use our AI-powered career platform." />
+<link rel="canonical" href="https://orqilo.in/privacy-policy" />
+<meta property="og:title" content="ORQILO Privacy Policy" />
+<meta property="og:description" content="How ORQILO collects, uses, protects, and manages personal information when you use our AI-powered career platform." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://orqilo.in/privacy-policy" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 5'%3E%3Cg fill='%230A0A0A'%3E%3Crect x='2' y='0' width='0.9' height='0.9'/%3E%3Crect x='4' y='0' width='0.9' height='0.9'/%3E%3Crect x='1' y='1' width='0.9' height='0.9'/%3E%3Crect x='3' y='1' width='0.9' height='0.9'/%3E%3Crect x='0' y='2' width='0.9' height='0.9'/%3E%3Crect x='2' y='2' width='0.9' height='0.9'/%3E%3Crect x='1' y='3' width='0.9' height='0.9'/%3E%3Crect x='3' y='3' width='0.9' height='0.9'/%3E%3Crect x='2' y='4' width='0.9' height='0.9'/%3E%3C/g%3E%3C/svg%3E" />
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://cdn.jsdelivr.net/fontsource/css/inter@latest/index.css');
+html { scroll-behavior: smooth; }
+body { background:#FAFAF8; color:#0A0A0A; font-family:'Inter',ui-sans-serif,system-ui,sans-serif; }
+::selection { background:rgba(249,115,22,.2); }
+.dots-light { background-image: radial-gradient(rgba(10,10,10,0.07) 1px, transparent 1px); background-size: 18px 18px; }
+.dots-dark { background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 22px 22px; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(18px);} to { opacity:1; transform:translateY(0);} }
+.fade-up { opacity:0; animation: fadeUp .8s cubic-bezier(.22,1,.36,1) forwards; }
+a:focus-visible, button:focus-visible { outline: 2px solid #f97316; outline-offset: 2px; border-radius: 4px; }
+
+/* ---- synced section reveal system: one observer, shared easing, 80ms steps ---- */
+.sec [data-s] { opacity:0; transform:translateY(14px); transition:opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); }
+.sec-in [data-s] { opacity:1; transform:translateY(0); }
+[data-s="0"]{transition-delay:0ms}   [data-s="1"]{transition-delay:80ms}  [data-s="2"]{transition-delay:160ms}
+[data-s="3"]{transition-delay:240ms} [data-s="4"]{transition-delay:320ms}[data-s="5"]{transition-delay:400ms}
+[data-s="6"]{transition-delay:480ms} [data-s="7"]{transition-delay:560ms}[data-s="8"]{transition-delay:640ms}
+[data-s="9"]{transition-delay:720ms} [data-s="10"]{transition-delay:800ms}[data-s="11"]{transition-delay:880ms}
+[data-s="12"]{transition-delay:960ms}[data-s="13"]{transition-delay:1040ms}[data-s="14"]{transition-delay:1120ms}
+@media (prefers-reduced-motion: reduce) {
+  .sec [data-s] { opacity:1; transform:none; transition:none; }
+  .fade-up { animation:none; opacity:1; }
+  html { scroll-behavior:auto; }
+}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1",
+    "lucide-react": "https://esm.sh/lucide-react@0.454.0?deps=react@18.3.1"
+  }
+}
+</script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-type="module">
+import React, { useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import { Menu, X, ChevronDown, Mail } from "lucide-react";
+
+/* ------------------------------ shared bits ------------------------------ */
+function useInView(threshold = 0.12) {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setInView(true); io.disconnect(); }
+    }, { threshold });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [threshold]);
+  return [ref, inView];
+}
+
+function PixelMark({ className = "h-6 w-6" }) {
+  const sq = [[2,0],[4,0],[1,1],[3,1],[5,1],[0,2],[2,2],[4,2],[1,3],[3,3],[2,4],[4,4]];
+  return (
+    <svg viewBox="0 0 7 5" className={className} fill="currentColor" aria-hidden="true">
+      {sq.map((p, i) => <rect key={i} x={p[0]} y={p[1]} width="0.9" height="0.9" />)}
+    </svg>
+  );
+}
+
+function Logo({ light = false }) {
+  return (
+    <a href="#top" className="flex items-center gap-2">
+      <PixelMark className={"h-5 w-7 " + (light ? "text-white" : "text-[#0A0A0A]")} />
+      <span className={"text-lg font-semibold tracking-tight " + (light ? "text-white" : "text-[#0A0A0A]")}>ORQILO</span>
+    </a>
+  );
+}
+
+const BtnBlack = ({ children, className = "" }) => (
+  <button className={"inline-flex items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-black/80 active:scale-[0.97] " + className}>{children}</button>
+);
+
+const NAV = [
+  { l: "Product", h: "#product" },
+  { l: "Career GPS", h: "#gps" },
+  { l: "Career Twin", h: "#twin" },
+  { l: "Resume", h: "#resume" },
+  { l: "ATS Analysis", h: "#ats" },
+  { l: "Pricing", h: "#pricing" },
+];
+
+function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <header className={"fixed inset-x-0 top-0 z-50 border-b border-gray-200/80 bg-[#FAFAF8]/90 backdrop-blur-xl transition-shadow duration-300 " + (scrolled ? "shadow-[0_8px_30px_rgba(0,0,0,0.07)]" : "")}>
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Logo />
+        <nav className="hidden items-center gap-6 lg:flex">
+          {NAV.map((n) => (
+            <a key={n.l} href={n.h} className="text-sm text-gray-600 transition hover:text-gray-900">{n.l}</a>
+          ))}
+          <span className="h-5 w-px bg-gray-300" />
+          <a href="#contact" className="text-sm text-gray-700 hover:text-gray-900">Sign In</a>
+          <BtnBlack className="!px-5 !py-2.5">Get Started</BtnBlack>
+        </nav>
+        <button className="lg:hidden text-gray-700" onClick={() => setOpen(!open)} aria-label="Menu">
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+      {open && (
+        <div className="border-t border-gray-200 bg-[#FAFAF8] px-4 pb-6 pt-3 lg:hidden">
+          {NAV.map((n) => (
+            <a key={n.l} href={n.h} onClick={() => setOpen(false)} className="block py-2 text-sm text-gray-600">{n.l}</a>
+          ))}
+          <BtnBlack className="mt-3 w-full">Get Started</BtnBlack>
+        </div>
+      )}
+    </header>
+  );
+}
+
+/* 1:1 scroll-synced reading progress bar */
+function ProgressBar() {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        setP(max > 0 ? h.scrollTop / max : 0);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    onScroll();
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  return (
+    <div className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-transparent" aria-hidden="true">
+      <div className="h-full bg-orange-500" style={{ width: `${p * 100}%` }} />
+    </div>
+  );
+}
+
+/* --------------------------------- content -------------------------------- */
+const SECTIONS = [
+  { id: "introduction", n: 1, t: "Introduction" },
+  { id: "information-we-collect", n: 2, t: "Information We Collect" },
+  { id: "resume-career-information", n: 3, t: "Resume and Career Information" },
+  { id: "how-we-use", n: 4, t: "How We Use Your Information" },
+  { id: "ai-processing", n: 5, t: "AI and Automated Processing" },
+  { id: "cookies", n: 6, t: "Cookies and Analytics" },
+  { id: "third-party-services", n: 7, t: "Third-Party Services" },
+  { id: "data-sharing", n: 8, t: "How We Share Information" },
+  { id: "data-retention", n: 9, t: "Data Retention" },
+  { id: "data-security", n: 10, t: "Data Security" },
+  { id: "your-rights", n: 11, t: "Your Privacy Rights" },
+  { id: "international-transfers", n: 12, t: "International Data Transfers" },
+  { id: "childrens-privacy", n: 13, t: "Children's Privacy" },
+  { id: "third-party-links", n: 14, t: "Third-Party Links" },
+  { id: "changes", n: 15, t: "Changes to This Privacy Policy" },
+  { id: "contact", n: 16, t: "Contact Us" },
+];
+
+const P = ({ children, ...rest }) => <p {...rest} className="mt-4 text-[15px] leading-7 text-gray-600">{children}</p>;
+const H3 = ({ children, ...rest }) => <h3 {...rest} className="mt-7 text-base font-semibold text-gray-900">{children}</h3>;
+const Ul = ({ items, ...rest }) => (
+  <ul {...rest} className="mt-4 list-disc space-y-2 pl-5 marker:text-gray-300">
+    {items.map((x, i) => <li key={i} className="text-[15px] leading-7 text-gray-600">{x}</li>)}
+  </ul>
+);
+
+function Section({ id, n, title, children }) {
+  const [ref, inView] = useInView(0.08);
+  const blocks = React.Children.toArray(children).map((c, i) =>
+    React.cloneElement(c, { "data-s": i + 2 }));
+  return (
+    <section ref={ref} id={id} className={"sec mt-12 border-t border-gray-200/70 pt-10 first:mt-0 first:border-0 first:pt-0 scroll-mt-28 " + (inView ? "sec-in" : "")}>
+      <p data-s="0" className="text-[11px] font-semibold tracking-[0.18em] text-orange-600">{String(n).padStart(2, "0")}</p>
+      <h2 data-s="1" className="mt-2 text-2xl font-semibold tracking-tight text-gray-900">{title}</h2>
+      {blocks}
+    </section>
+  );
+}
+
+function PolicyBody() {
+  return (
+    <article className="max-w-3xl">
+      <Section id="introduction" n={1} title="Introduction">
+        <P>ORQILO (“ORQILO,” “we,” “us,” or “our”) provides an AI-powered career platform — an AI career operating system that helps you understand your current career position, define a target direction, identify gaps, and plan practical next steps. The platform may include AI resume generation, resume analysis, ATS resume analysis, LinkedIn profile optimization, career guidance, Career Twin (“Qilo”) functionality, Career GPS functionality, a personal career workspace, account management, and subscription services (collectively, the “Service”).</P>
+        <P>This Privacy Policy explains how ORQILO collects, uses, stores, and protects personal information when you access or use the Service, and describes the choices available to you. It applies to information processed through our website, application, and related account services.</P>
+        <P>We have written this policy in plain English so that it can actually be read. By accessing or using the Service, you agree to the practices described in this Privacy Policy.</P>
+      </Section>
+
+      <Section id="information-we-collect" n={2} title="Information We Collect">
+        <P>We collect information only where it is reasonably necessary to provide, secure, and improve the Service. The information we may collect falls into the following categories.</P>
+        <H3>A. Account Information</H3>
+        <P>When you create and use an account, we may collect:</P>
+        <Ul items={["Name", "Email address", "Profile information you choose to provide", "Authentication identifiers and session tokens", "Account preferences and settings", "Login-related information necessary for security"]} />
+        <P>If you sign in through a third-party authentication provider, we may receive basic account information from that provider consistent with your choices and the provider’s permissions.</P>
+        <H3>B. Career Information</H3>
+        <P>ORQILO is built around your professional context. You may voluntarily provide information such as:</P>
+        <Ul items={["Current job title and target job title", "Career goals and career preferences", "Industry and work experience", "Education, skills, certifications, and projects", "Professional achievements and other career-related details"]} />
+        <H3>C. Resume / CV Information</H3>
+        <P>You may upload or paste resumes and CVs. These documents can contain your name, contact information, employment history, education, skills, certifications, projects, and other professional experience contained within the document. We process this information to provide the career services you request — for example, generating, analyzing, or optimizing a resume.</P>
+        <H3>D. User-Generated Content</H3>
+        <P>We may collect content you create while using the Service, including prompts and career questions, AI conversations, resume edits and versions, career plans and goals, feedback you submit, and documents you upload.</P>
+        <H3>E. Usage Information</H3>
+        <P>Like most online services, we may collect information about how the Service is accessed and used, including pages visited and features used, session information, device and browser information, IP address (and approximate location derived from it where applicable), and diagnostic information needed to operate and debug the Service.</P>
+      </Section>
+
+      <Section id="resume-career-information" n={3} title="Resume and Career Information">
+        <P>ORQILO may process resumes, CVs, professional profiles, career goals, skills, experience, and related career information in order to provide the features you use — such as resume generation, ATS analysis, skill-gap analysis, career roadmaps, and LinkedIn optimization.</P>
+        <P>Please only upload information you have the right to provide, and avoid including sensitive personal information that is not necessary for the service you are requesting. The more accurate and relevant the information you provide, the more useful your ORQILO experience will be.</P>
+        <P>Some features are powered by external AI and cloud infrastructure. Where such providers are required to deliver a feature you request, your content may be processed by those service providers to the extent necessary, subject to applicable agreements and safeguards. We do not use your resume or career content for purposes unrelated to providing and improving the Service.</P>
+      </Section>
+
+      <Section id="how-we-use" n={4} title="How We Use Your Information">
+        <P>We may use the information we collect to:</P>
+        <Ul items={[
+          "Create, maintain, and secure your account",
+          "Generate, analyze, and optimize resumes and perform ATS analysis",
+          "Provide career recommendations, career planning, Career Twin, and Career GPS functionality",
+          "Process AI requests you initiate and return results to your workspace",
+          "Provide customer support and respond to your inquiries",
+          "Process subscriptions and manage your plan status",
+          "Maintain security, detect fraud or abuse, and diagnose technical issues",
+          "Analyze product usage in order to improve the Service",
+          "Communicate important service updates",
+          "Comply with legal obligations"
+        ]} />
+      </Section>
+
+      <Section id="ai-processing" n={5} title="AI and Automated Processing">
+        <P>ORQILO uses artificial intelligence and automated technologies to provide certain features, including resume generation, resume analysis, ATS analysis, career recommendations, LinkedIn profile optimization, career coaching, career planning, and Career Twin insights.</P>
+        <P>AI-generated content and recommendations are intended to assist your own judgment. They should not be treated as guaranteed employment, hiring, salary, promotion, or career outcomes, and they do not constitute professional, legal, or financial advice. You remain in control of what you submit, edit, and send to employers or other third parties.</P>
+      </Section>
+
+      <Section id="cookies" n={6} title="Cookies and Analytics">
+        <P>ORQILO may use cookies and similar technologies for:</P>
+        <Ul items={["Authentication and session management", "Security", "Remembering preferences", "Analytics and performance monitoring"]} />
+        <P>Essential cookies are required for core functionality such as signing in; you can control or block non-essential cookies through your browser settings, though doing so may affect parts of the Service. We may use aggregate, privacy-conscious analytics to understand how the product is used so we can improve it.</P>
+      </Section>
+
+      <Section id="third-party-services" n={7} title="Third-Party Services">
+        <P>ORQILO may rely on third-party service providers to operate the platform. Depending on the infrastructure we use, these providers may fall into categories such as authentication, cloud hosting, database and storage, AI model processing, analytics, email delivery, payment processing, error monitoring, and customer support.</P>
+        <P>These providers process information on ORQILO’s behalf or under their own terms and privacy policies, and we engage only the providers reasonably necessary to operate the Service. You can review a provider’s own privacy policy on its website.</P>
+        <H3>Payment Processing</H3>
+        <P>If you subscribe to ORQILO Pro ($4/month), payment is completed through a third-party payment provider. Full payment card details are handled by that provider; ORQILO keeps only the minimum account and subscription-status information needed to manage your subscription.</P>
+      </Section>
+
+      <Section id="data-sharing" n={8} title="How We Share Information">
+        <P>We may share information:</P>
+        <Ul items={[
+          "With service providers necessary to operate the platform (for example hosting, storage, AI processing, payments, analytics, and support)",
+          "When required by law, regulation, legal process, or governmental request",
+          "To protect the rights, safety, and security of users, ORQILO, or the public",
+          "In connection with a merger, acquisition, restructuring, or sale of assets, subject to confidentiality obligations",
+          "With your consent or at your direction, where appropriate"
+        ]} />
+        <P>ORQILO does not sell users’ personal information to third parties for the purpose of selling it.</P>
+      </Section>
+
+      <Section id="data-retention" n={9} title="Data Retention">
+        <P>We retain personal information only for as long as reasonably necessary to provide the Service, maintain your account, and provide the features you use — and to meet legal obligations, resolve disputes, enforce agreements, maintain security, and prevent abuse. When information is no longer needed, we delete it or de-identify it, consistent with applicable law and our operational requirements.</P>
+      </Section>
+
+      <Section id="data-security" n={10} title="Data Security">
+        <P>ORQILO uses reasonable technical and organizational safeguards designed to protect personal information. Depending on the infrastructure in use, these may include encryption in transit, access controls and authentication, secure infrastructure, monitoring, and limited access to personal information on a need-to-know basis.</P>
+        <P>No method of transmission over the internet or method of electronic storage can be guaranteed to be completely secure. While we work to protect your information, we cannot guarantee absolute security, and you use the Service at your own risk consistent with this policy.</P>
+      </Section>
+
+      <Section id="your-rights" n={11} title="Your Privacy Rights">
+        <P>Depending on your location and applicable law, you may have certain rights regarding your personal information, including the right to:</P>
+        <Ul items={[
+          "Access personal information we hold about you",
+          "Correct inaccurate or incomplete information",
+          "Request deletion of your personal information",
+          "Request restriction of, or object to, certain processing",
+          "Withdraw consent where processing is based on consent",
+          "Request a copy of certain information you provided",
+          "Manage or opt out of marketing communications"
+        ]} />
+        <P>You can review and update much of your information directly within your ORQILO workspace. To exercise any other right, contact us using the details in Section 16 and we will respond consistent with applicable law.</P>
+      </Section>
+
+      <Section id="international-transfers" n={12} title="International Data Transfers">
+        <P>ORQILO and its service providers may process information in countries other than the country in which you reside. Where information is transferred across borders, we rely on reasonable safeguards appropriate to the transfer. If you have questions about how your information is handled in your region, contact us using the details below.</P>
+      </Section>
+
+      <Section id="childrens-privacy" n={13} title="Children's Privacy">
+        <P>ORQILO is intended for individuals who are legally able to use the service. We do not knowingly collect personal information from children where prohibited by applicable law. If you believe a child has provided us personal information, contact us and we will take appropriate steps.</P>
+      </Section>
+
+      <Section id="third-party-links" n={14} title="Third-Party Links">
+        <P>The Service may contain links to third-party websites or services — for example, resources related to careers, learning, or professional profiles. ORQILO does not control those third parties and is not responsible for their privacy practices. We encourage you to review the privacy policy of each service you visit.</P>
+      </Section>
+
+      <Section id="changes" n={15} title="Changes to This Privacy Policy">
+        <P>We may update this Privacy Policy from time to time as the Service evolves or as legal or technical requirements change. When we make material changes, we will provide appropriate notice — for example, by updating the “Last updated” date at the top of this page or by notifying you through the Service. Your continued use of the Service after changes take effect constitutes acceptance of the updated policy.</P>
+      </Section>
+
+      <Section id="contact" n={16} title="Contact Us">
+        <P>For privacy questions, concerns, or requests, contact us at:</P>
+        <div className="mt-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md">
+          <p className="flex items-center gap-2 text-sm font-semibold text-gray-900"><Mail className="h-4 w-4 text-orange-600" /> privacy@orqilo.in</p>
+          <p className="mt-2 text-sm text-gray-500">ORQILO · orqilo.in — AI Career Operating System</p>
+        </div>
+        <P>We will acknowledge and respond to legitimate requests consistent with applicable law.</P>
+      </Section>
+    </article>
+  );
+}
+
+/* ---------------------------------- TOC ----------------------------------- */
+function Toc({ active }) {
+  const navRef = useRef(null);
+  const [bar, setBar] = useState({ top: 8, height: 24 });
+  useEffect(() => {
+    const nav = navRef.current; if (!nav) return;
+    const el = nav.querySelector(`a[data-id="${active}"]`);
+    if (el) setBar({ top: el.offsetTop, height: el.offsetHeight });
+  }, [active]);
+  return (
+    <nav ref={navRef} aria-label="Table of contents" className="relative border-l border-gray-200">
+      <span aria-hidden="true" className="absolute -left-px w-[2px] rounded-full bg-orange-500 transition-all duration-300 ease-out" style={{ top: bar.top, height: bar.height }} />
+      {SECTIONS.map((s) => (
+        <a key={s.id} data-id={s.id} href={"#" + s.id}
+          className={"block py-1.5 pl-4 text-[13px] transition-colors duration-300 " + (active === s.id ? "font-medium text-gray-900" : "text-gray-500 hover:text-gray-800")}>
+          {s.n}. {s.t}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function MobileToc({ active }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mb-10 rounded-xl border border-gray-200 bg-white shadow-sm lg:hidden">
+      <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between px-5 py-4 text-sm font-semibold text-gray-900" aria-expanded={open}>
+        Table of contents
+        <ChevronDown className={"h-4 w-4 text-gray-400 transition-transform duration-300 " + (open ? "rotate-180" : "")} />
+      </button>
+      <div className="grid transition-all duration-500 ease-out" style={{ gridTemplateRows: open ? "1fr" : "0fr" }}>
+        <div className="overflow-hidden">
+          <div className="px-5 pb-5">
+            {SECTIONS.map((s) => (
+              <a key={s.id} href={"#" + s.id} onClick={() => setOpen(false)}
+                className={"block py-1.5 text-[13px] transition-colors " + (active === s.id ? "font-medium text-orange-600" : "text-gray-500")}>
+                {s.n}. {s.t}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* --------------------------------- footer --------------------------------- */
+function Footer() {
+  const year = new Date().getFullYear();
+  const [ref, inView] = useInView(0.2);
+  return (
+    <footer id="footer" className="dots-dark rounded-t-[2.5rem] border-t border-white/5 bg-[#0C0C11] text-white">
+      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <Logo light />
+            <p className="mt-3 text-sm text-white/50">AI Career Operating System</p>
+            <p className="mt-4 flex items-center gap-2 text-sm text-white/60"><Mail className="h-4 w-4 text-white/40" /> privacy@orqilo.in</p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/40">Product</p>
+            <ul className="mt-4 space-y-3 text-sm">
+              {NAV.map((n) => (
+                <li key={n.l}><a href={n.h} className="text-white/60 transition hover:-translate-y-0.5 hover:text-white">{n.l}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/40">Legal</p>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li><a href="#top" className="text-indigo-400 underline">Privacy Policy</a></li>
+              <li><a href="#" className="text-white/60 transition hover:text-white">Terms & Conditions</a></li>
+              <li><a href="#contact" className="text-white/60 transition hover:text-white">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 py-8 text-sm text-white/50 sm:flex-row">
+          <p>© {year} ORQILO. All rights reserved. · orqilo.in</p>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-white">Terms & Conditions</a>
+            <a href="#top" className="hover:text-white">Privacy Policy</a>
+          </div>
+        </div>
+        <p ref={ref} className={"pointer-events-none -mb-4 select-none bg-gradient-to-b from-white/25 to-transparent bg-clip-text text-center text-[13vw] font-bold leading-none text-transparent transition-all duration-1000 ease-out " + (inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6")}>ORQILO</p>
+      </div>
+    </footer>
+  );
+}
+
+/* ---------------------------------- page ---------------------------------- */
+function App() {
+  const [active, setActive] = useState("introduction");
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        let cur = SECTIONS[0].id;
+        for (const s of SECTIONS) {
+          const el = document.getElementById(s.id);
+          if (el && el.getBoundingClientRect().top <= 150) cur = s.id;
+        }
+        setActive(cur);
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, []);
+
+  const lastUpdated = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+  return (
+    <div id="top" className="min-h-screen bg-[#FAFAF8] text-[#0A0A0A] antialiased">
+      <ProgressBar />
+      <Navbar />
+
+      {/* hero — synced 80ms stagger, same easing as sections */}
+      <section className="dots-light border-b border-gray-200/70 pb-14 pt-36">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="fade-up text-[11px] font-semibold tracking-[0.2em] text-orange-600">LEGAL</p>
+          <h1 className="fade-up mt-4 text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl" style={{ animationDelay: ".08s" }}>Privacy Policy</h1>
+          <p className="fade-up mt-5 max-w-2xl text-base leading-7 text-gray-500" style={{ animationDelay: ".16s" }}>
+            Your privacy matters. This Privacy Policy explains what information ORQILO collects, how we use it, how we protect it, and the choices you have over your information.
+          </p>
+          <p className="fade-up mt-6 inline-flex items-center rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-xs font-medium text-gray-500 shadow-sm" style={{ animationDelay: ".24s" }}>
+            Last updated: {lastUpdated}
+          </p>
+        </div>
+      </section>
+
+      {/* body */}
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <MobileToc active={active} />
+        <div className="grid gap-12 lg:grid-cols-[260px_1fr]">
+          <aside className="hidden lg:block">
+            <div className="sticky top-24">
+              <p className="mb-3 pl-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-400">On this page</p>
+              <Toc active={active} />
+            </div>
+          </aside>
+          <PolicyBody />
+        </div>
+      </div>
+
+      <Footer />
+    </div>
+  );
+}
+
+createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
